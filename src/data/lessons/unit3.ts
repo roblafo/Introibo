@@ -1,0 +1,422 @@
+import type { Unit } from "./types";
+
+export const unit3: Unit = {
+  title: "Verbs and tenses",
+  latin: "Verbum",
+  summary: "Tell from a verb's ending who is acting and when, and hear the difference between a statement and a prayer.",
+  lessons: [
+    {
+      slug: "persons-and-esse",
+      title: "Person endings, and the verb to be",
+      goal: "Read who is acting from the end of the verb, and know esse in three tenses.",
+      art: "crucified",
+      minutes: 10,
+      blocks: [
+        {
+          kind: "text",
+          body: [
+            "A Latin verb carries its subject inside it. *Credo* is a complete sentence: **I believe**. *Laudámus* needs no word for *we*. The last letters tell you who is acting.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "The person endings",
+          columns: ["Ending", "Who", "Example"],
+          rows: [
+            ["-[o] or -[m]", "I", "*Cred[o]*, I believe. *Su[m]*, I am"],
+            ["-[s]", "you (one person), thou", "*tolli[s]*, thou takest away"],
+            ["-[t]", "he, she, it", "*procédi[t]*, he proceeds"],
+            ["-[mus]", "we", "*adorá[mus]*, we adore"],
+            ["-[tis]", "you (all)", "*orá[tis]*, you pray"],
+            ["-[nt]", "they", "*su[nt]*, they are"],
+          ],
+        },
+        {
+          kind: "text",
+          heading: "Esse, to be",
+          body: [
+            "The commonest verb is irregular, but its endings are the ones you have just learned. You meet all three tenses below in the texts of the Mass.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "Sum, esse: to be",
+          columns: ["Person", "Present", "Imperfect", "Future"],
+          rows: [
+            ["I", "su[m]", "era[m]", "er[o]"],
+            ["thou", "e[s]", "era[s]", "eri[s]"],
+            ["he, she, it", "es[t]", "era[t]", "eri[t]"],
+            ["we", "sú[mus]", "erá[mus]", "éri[mus]"],
+            ["you (all)", "es[tis]", "erá[tis]", "éri[tis]"],
+            ["they", "su[nt]", "era[nt]", "eru[nt]"],
+          ],
+          note: "Imperfect erat means was. Future erit means will be. One vowel makes the difference.",
+        },
+        {
+          kind: "examples",
+          heading: "From the Mass",
+          items: [
+            { la: "Dómine, non sum dignus.", en: "Lord, I am not worthy.", note: "Sum, I am." },
+            { la: "Quia tu es, Deus, fortitúdo mea.", en: "For Thou, O God, art my strength.", note: "Tu is added for emphasis. Es alone would be enough." },
+            { la: "Sicut erat in princípio.", en: "As it was in the beginning.", note: "Imperfect." },
+            { la: "Cuius regni non erit finis.", en: "Of whose kingdom there shall be no end.", note: "Future." },
+          ],
+        },
+      ],
+      exercises: [
+        {
+          kind: "choice",
+          q: "Who is acting?",
+          la: "Glorificámus te",
+          options: ["I", "He", "We", "They"],
+          answer: 2,
+          why: "The ending -mus always means we.",
+        },
+        {
+          kind: "choice",
+          q: "What does this say?",
+          la: "Pleni sunt cæli et terra glória tua",
+          options: [
+            "Heaven and earth were full of Thy glory",
+            "Heaven and earth are full of Thy glory",
+            "Heaven and earth will be full of Thy glory",
+          ],
+          answer: 1,
+          why: "Sunt is present: they are.",
+        },
+        {
+          kind: "tap",
+          q: "Tap the verb in the future tense.",
+          la: "cuius regni non erit finis",
+          answer: ["erit"],
+          why: "Erit, there will be. Erat would be there was.",
+        },
+        {
+          kind: "type",
+          q: "Fill in the verb: Lord, I am not worthy.",
+          la: "Dómine, non ___ dignus",
+          accept: ["sum"],
+          why: "First person singular present of esse.",
+        },
+        {
+          kind: "choice",
+          q: "Who is being addressed?",
+          la: "qui tollis peccáta mundi",
+          options: ["One person, as thou", "Several people", "Nobody: it means he takes away"],
+          answer: 0,
+          why: "The -s ending is second person singular. He takes away would be tollit, as in Ecce qui tollit.",
+        },
+      ],
+    },
+    {
+      slug: "four-conjugations",
+      title: "The present tense in four conjugations",
+      goal: "Match any regular verb to its conjugation and read its present tense.",
+      art: "ghent",
+      minutes: 12,
+      blocks: [
+        {
+          kind: "text",
+          body: [
+            "Verbs come in four families, the **conjugations**, told apart by the vowel of the infinitive. That is the second form in a dictionary entry: *laudo, laudáre*; *hábeo, habére*; *credo, crédere*; *vénio, veníre*.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "Present tense: I praise, I have, I believe, I come",
+          columns: ["Person", "1st: -áre", "2nd: -ére", "3rd: -ere", "4th: -íre"],
+          rows: [
+            ["I", "laud[o]", "hábe[o]", "cred[o]", "véni[o]"],
+            ["thou", "lauda[s]", "habe[s]", "credi[s]", "veni[s]"],
+            ["he, she, it", "lauda[t]", "habe[t]", "credi[t]", "veni[t]"],
+            ["we", "laudá[mus]", "habé[mus]", "crédi[mus]", "vení[mus]"],
+            ["you (all)", "laudá[tis]", "habé[tis]", "crédi[tis]", "vení[tis]"],
+            ["they", "lauda[nt]", "habe[nt]", "credu[nt]", "véniu[nt]"],
+          ],
+          note: "The 2nd and 3rd conjugation infinitives differ only in stress: habére, but crédere.",
+        },
+        {
+          kind: "text",
+          heading: "Passive forms, and verbs that only look passive",
+          body: [
+            "Change the endings and the subject receives the action. For *he, she, it* the passive ending is *-tur*: *adórat*, he adores, but *adorátur*, he **is adored**. For *they* it is *-ntur*.",
+            "Some verbs use passive endings with an active meaning. They are called **deponents**, and the Confíteor is full of them: *confíteor*, I confess, and *precor*, I beseech. Their *I* form ends in *-or*.",
+          ],
+        },
+        {
+          kind: "examples",
+          heading: "From the Mass",
+          items: [
+            { la: "Laudámus te. Benedícimus te. Adorámus te. Glorificámus te.", en: "We praise Thee. We bless Thee. We adore Thee. We glorify Thee.", note: "Three first conjugation verbs, and one third: benedícimus, stressed on the í." },
+            { la: "Credo in unum Deum.", en: "I believe in one God." },
+            { la: "Benedíctus qui venit in nómine Dómini.", en: "Blessed is He that cometh in the name of the Lord." },
+            { la: "Qui cum Patre et Fílio simul adorátur et conglorificátur.", en: "Who together with the Father and the Son is adored and glorified.", note: "Two passives in -tur." },
+          ],
+        },
+        {
+          kind: "rule",
+          body: "To find a verb's meaning, strip the ending and look for the stem: *dimítti-mus*, we forgive, from *dimítto*. To find who acts, look only at the ending.",
+        },
+      ],
+      exercises: [
+        {
+          kind: "choice",
+          q: "The dictionary gives laudo, laudáre. Which conjugation?",
+          options: ["First", "Second", "Third", "Fourth"],
+          answer: 0,
+          why: "An infinitive in -áre marks the first conjugation.",
+        },
+        {
+          kind: "type",
+          q: "Fill in: we adore Thee.",
+          la: "___ te",
+          accept: ["Adorámus"],
+          hint: "From adóro, adoráre.",
+          why: "Stem adora- plus -mus.",
+        },
+        {
+          kind: "choice",
+          q: "What is the difference between adórat and adorátur?",
+          options: [
+            "He adores, he is adored",
+            "He adores, he adored",
+            "He adores, they adore",
+          ],
+          answer: 0,
+          why: "The ending -tur is passive.",
+        },
+        {
+          kind: "tap",
+          q: "Tap the verb that means we forgive.",
+          la: "sicut et nos dimíttimus debitóribus nostris",
+          answer: ["dimíttimus"],
+          why: "The -mus ending gives we. Nos is there for emphasis.",
+        },
+        {
+          kind: "choice",
+          q: "Confíteor ends like a passive but means I confess. What is such a verb called?",
+          la: "Confíteor Deo omnipoténti",
+          options: ["Irregular", "Deponent", "Imperative", "Subjunctive"],
+          answer: 1,
+          why: "Deponent verbs are passive in form and active in meaning.",
+        },
+      ],
+    },
+    {
+      slug: "past-and-future",
+      title: "Imperfect, future and perfect",
+      goal: "Tell was doing, will do and did apart by their endings.",
+      art: "sistine",
+      minutes: 12,
+      blocks: [
+        {
+          kind: "text",
+          body: [
+            "Three signals cover most of the past and future tenses you will hear at Mass.",
+            "**-ba-** is the **imperfect**: something was going on, or used to happen. The Gospels are full of it: *dicébat Iesus*, Jesus was saying.",
+            "**-bo, -bi-** is the **future** of the first and second conjugations: *introíbo*, I will go in. The verb *ire*, to go, makes its future the same way. The third and fourth conjugations use *-am, -es, -et* instead: *dicam*, I will say.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "Laudo, I praise, in three tenses",
+          columns: ["Person", "Imperfect: was praising", "Future: will praise", "Perfect: praised, have praised"],
+          rows: [
+            ["I", "laudá[bam]", "laudá[bo]", "laudáv[i]"],
+            ["thou", "laudá[bas]", "laudá[bis]", "laudav[ísti]"],
+            ["he, she, it", "laudá[bat]", "laudá[bit]", "laudáv[it]"],
+            ["we", "lauda[bámus]", "laudá[bimus]", "laudáv[imus]"],
+            ["you (all)", "lauda[bátis]", "laudá[bitis]", "laudav[ístis]"],
+            ["they", "laudá[bant]", "laudá[bunt]", "laudav[érunt]"],
+          ],
+        },
+        {
+          kind: "text",
+          heading: "The perfect: what God has done",
+          body: [
+            "The **perfect** says a thing is done. It has its own endings, *-i, -ísti, -it, -imus, -ístis, -érunt*, and its own stem, which is the third form in the dictionary: *pecco, peccáre, **peccávi***.",
+            "The Creed is a chain of perfects: *descéndit*, he came down; *resurréxit*, he rose; *ascéndit*, he ascended. Then the tense shifts, and it matters. *Sedet* is present: he **is seated** at the right hand of the Father, now.",
+          ],
+        },
+        {
+          kind: "text",
+          heading: "Perfects in two words",
+          body: [
+            "The passive perfect is made with a participle and a form of *esse*: *factus est*, he was made; *sepúltus est*, he was buried. Do not translate *est* as *is* here. The two words together are past.",
+          ],
+        },
+        {
+          kind: "examples",
+          heading: "From the Mass",
+          items: [
+            { la: "Introíbo ad altáre Dei.", en: "I will go in unto the altar of God.", note: "Future, -bo." },
+            { la: "Et sanábitur ánima mea.", en: "And my soul shall be healed.", note: "Future -bi- with passive -tur." },
+            { la: "Quia peccávi nimis.", en: "That I have sinned exceedingly.", note: "Perfect, -i." },
+            { la: "Et Verbum caro factum est, et habitávit in nobis.", en: "And the Word was made flesh, and dwelt among us.", note: "A two-word perfect, then a one-word perfect." },
+          ],
+        },
+      ],
+      exercises: [
+        {
+          kind: "choice",
+          q: "When does the action happen?",
+          la: "Introíbo ad altáre Dei",
+          options: ["In the past", "Now", "In the future"],
+          answer: 2,
+          why: "The ending -bo marks the future: I will go in.",
+        },
+        {
+          kind: "choice",
+          q: "What does this say?",
+          la: "et homo factus est",
+          options: ["and is making man", "and was made man", "and will be made man", "and made a man"],
+          answer: 1,
+          why: "Factus est is a perfect passive: was made.",
+        },
+        {
+          kind: "tap",
+          q: "Tap the one verb in the present tense.",
+          la: "Et ascéndit in cælum: sedet ad déxteram Patris",
+          answer: ["sedet"],
+          why: "He ascended, once. He sits, now.",
+        },
+        {
+          kind: "type",
+          q: "Fill in: because I have sinned exceedingly.",
+          la: "quia ___ nimis",
+          accept: ["peccávi"],
+          hint: "The third form of pecco, peccáre.",
+          why: "The perfect stem peccav- plus -i, I.",
+        },
+        {
+          kind: "choice",
+          q: "Which form means they brought me?",
+          options: ["me addúcunt", "me adduxérunt", "me addúcent", "me adducébant"],
+          answer: 1,
+          why: "The ending -érunt is the perfect, they. It is in Psalm 42 at the foot of the altar.",
+        },
+        {
+          kind: "choice",
+          q: "In a Gospel you hear dicébat. What does the -ba- tell you?",
+          options: ["He will say", "He was saying", "He is said", "Say!"],
+          answer: 1,
+          why: "-ba- is the sign of the imperfect.",
+        },
+      ],
+    },
+    {
+      slug: "commands-and-prayers",
+      title: "Asking: imperatives and the subjunctive of prayer",
+      goal: "Recognise the two ways the liturgy asks: give us, and may Thy kingdom come.",
+      art: "jerome",
+      minutes: 11,
+      blocks: [
+        {
+          kind: "text",
+          body: [
+            "Prayer is asking, and Latin has two ways to ask. The **imperative** speaks straight to someone: *da*, give. The **subjunctive** wishes that something may be: *fiat*, let it be done.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "The imperative",
+          latin: true,
+          columns: ["Conjugation", "To one", "To many", "In the liturgy"],
+          rows: [
+            ["1st", "or[a]", "orá[te]", "*Ora pro nobis*, *Oráte, fratres*"],
+            ["2nd", "gaud[e]", "gaudé[te]", "*Gaude et lætáre*"],
+            ["3rd", "osténd[e]", "osténdi[te]", "*Osténde nobis*"],
+            ["4th", "exáud[i]", "exaudí[te]", "*Exáudi oratiónem meam*"],
+            ["ire, to go", "i", "i[te]", "*Ite, Missa est*"],
+          ],
+          note: "Four verbs drop the final -e: dic, duc, fac, fer. Hence sed tantum dic verbo.",
+        },
+        {
+          kind: "text",
+          heading: "Miserére",
+          body: [
+            "*Miserére* looks like an infinitive but is a command. Deponent verbs form their singular imperative in *-re*: *miserére*, have mercy; *lætáre*, rejoice. *Miserére nobis* is said to God alone, so it is singular.",
+          ],
+        },
+        {
+          kind: "text",
+          heading: "The subjunctive: let it be so",
+          body: [
+            "To make the present subjunctive, change the vowel. First conjugation verbs swap *a* for *e*: *orámus*, we pray, but *orémus*, **let us** pray. The rest take *a*: *venit*, he comes, but *véniat*, **may he** come.",
+            "To ask that something not happen, use *ne*: *ne nos indúcas*, lead us not.",
+          ],
+        },
+        {
+          kind: "table",
+          caption: "The Our Father, sorted",
+          columns: ["May it be: subjunctive", "Do this: imperative"],
+          rows: [
+            ["*sanctificétur*, hallowed be", "*da*, give"],
+            ["*advéniat*, may it come", "*dimítte*, forgive"],
+            ["*fiat*, may it be done", "*líbera*, deliver"],
+            ["*ne indúcas*, lead not", ""],
+          ],
+        },
+        {
+          kind: "examples",
+          heading: "From the Mass",
+          items: [
+            { la: "Orémus.", en: "Let us pray." },
+            { la: "Miserére nobis.", en: "Have mercy on us." },
+            { la: "Et clamor meus ad te véniat.", en: "And let my cry come unto Thee." },
+            { la: "Benedícat vos omnípotens Deus.", en: "May almighty God bless you.", note: "Benedícit would mean God blesses. The a turns it into a prayer." },
+          ],
+        },
+      ],
+      exercises: [
+        {
+          kind: "choice",
+          q: "Why Oráte and not Ora?",
+          la: "Oráte, fratres",
+          options: ["The priest speaks to many", "The verb is past", "It is a question", "Fratres is feminine"],
+          answer: 0,
+          why: "-te is the plural imperative: pray, brethren.",
+        },
+        {
+          kind: "tap",
+          q: "Tap the command.",
+          la: "Sancta María, Mater Dei, ora pro nobis peccatóribus",
+          answer: ["ora"],
+          why: "Ora, pray, said to one person.",
+        },
+        {
+          kind: "choice",
+          q: "What does one letter change here: orámus, orémus?",
+          options: [
+            "We pray, let us pray",
+            "We pray, we prayed",
+            "We pray, they pray",
+          ],
+          answer: 0,
+          why: "The e makes it subjunctive in the first conjugation.",
+        },
+        {
+          kind: "choice",
+          q: "Which petition is a wish and not a command?",
+          options: ["Panem nostrum da nobis", "Dimítte nobis débita nostra", "Advéniat regnum tuum", "Líbera nos a malo"],
+          answer: 2,
+          why: "Advéniat is subjunctive: may Thy kingdom come.",
+        },
+        {
+          kind: "type",
+          q: "Fill in: have mercy on us.",
+          la: "qui tollis peccáta mundi, ___ nobis",
+          accept: ["miserére"],
+          why: "The singular imperative of the deponent miséreor.",
+        },
+        {
+          kind: "tap",
+          q: "Tap the verb that means may he receive.",
+          la: "Suscípiat Dóminus sacrifícium de mánibus tuis",
+          answer: ["Suscípiat"],
+          why: "The a before -t marks the subjunctive. Súscipit would be he receives.",
+        },
+      ],
+    },
+  ],
+};
