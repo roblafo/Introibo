@@ -23,6 +23,8 @@ progress is kept in the browser. Add Supabase when you want accounts.
 1. Create a project at https://supabase.com.
 2. Open **SQL Editor**, paste in all of [`supabase/schema.sql`](supabase/schema.sql) and run it. It
    creates six tables, each locked to its owner with Row Level Security. Running it again is safe.
+   The same SQL is in `supabase/migrations`, the record of what has been applied to the live
+   project. Put later database changes in a new migration, and bring `schema.sql` up to date with it.
 3. Copy the settings file and fill in your project URL and publishable key, found under **Project
    Settings → API Keys** and **Data API**:
 
@@ -69,6 +71,7 @@ change these two links in the email templates:
 
 ```
 supabase/schema.sql      Tables, privileges, Row Level Security, new-user trigger
+supabase/migrations/     Changes applied to the live database, in order
 src/app/                 Pages, and the auth callback routes
 src/components/          Reader, word inspector, Speak & Check, exercises, dashboard
 src/data/
