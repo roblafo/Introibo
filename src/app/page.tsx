@@ -7,7 +7,7 @@ import { LESSONS } from "@/data/lessons";
 import { PRAYERS } from "@/data/prayers";
 
 const INSIDE = [
-  { href: "/learn", title: "The course", about: `${LESSONS.length} lessons, from the sound of a vowel to reading a whole collect` },
+  { href: "/learn", title: "The course", about: `${LESSONS.length} lessons in twelve modules, from the sound of a vowel to St Augustine` },
   { href: "/mass", title: "The Ordinary of the Mass", about: "Latin and English side by side, every word explained" },
   { href: "/prayers", title: "Common prayers", about: `${PRAYERS.length} prayers to learn by heart, with audio` },
   { href: "/flashcards", title: "Flashcards", about: `${FLASHCARDS.length} words, brought back before you forget them` },

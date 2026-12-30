@@ -2,14 +2,15 @@ import { Fragment, type ReactNode } from "react";
 import { respellPhrase } from "@/lib/latin/phonetics";
 
 /**
- * Renders the two marks lesson prose may use: *Latin* and **bold**. They can
- * nest, as in *qui **tollis***. In table cells, [us] picks out an ending.
+ * Renders the marks lesson prose may use: *Latin*, **bold**, and _English_ for
+ * a word or phrase quoted as such. They can nest, as in *qui **tollis***. In table cells, [us] picks out an ending.
  */
 export function RichText({ children, endings = false }: { children: string; endings?: boolean }) {
   const parts: ReactNode[] = [];
   let latin = false;
   let bold = false;
-  const pieces = children.split(/(\*\*|\*)/);
+  let quoted = false;
+  const pieces = children.split(/(\*\*|\*|_)/).filter(Boolean);
   pieces.forEach((piece, i) => {
     if (piece === "**") {
       bold = !bold;
@@ -19,9 +20,13 @@ export function RichText({ children, endings = false }: { children: string; endi
       latin = !latin;
       return;
     }
-    if (!piece) return;
+    if (piece === "_") {
+      quoted = !quoted;
+      return;
+    }
     let node: ReactNode = endings ? <Endings>{piece}</Endings> : piece;
     if (bold) node = <strong className="font-bold">{node}</strong>;
+    if (quoted) node = <em>{node}</em>;
     if (latin) {
       node = (
         // Hovering shows how to say it. Endings such as -órum are not whole words.

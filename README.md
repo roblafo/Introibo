@@ -1,7 +1,7 @@
 # Introíbo
 
 A web app that teaches Church Latin from the Traditional Latin Mass (1962 *Missale Romanum*). It has
-a 17-lesson grammar course, the Ordinary and common prayers with every word parsed, spoken practice,
+a 12-module course, the Ordinary and common prayers with every word parsed, spoken practice,
 spaced-repetition flashcards and a trainer for the server's responses.
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS and Supabase.
@@ -78,7 +78,7 @@ src/data/
   lexicon/lemmas.ts      Dictionary entries
   lexicon/forms.ts       Every word form in the texts, parsed in context
   mass/, prayers/        The texts, line by line
-  lessons/               The five units
+  lessons/               The twelve modules, as plain text. parse.ts explains the format
   flashcards.ts, trainer.ts, artwork.ts
 src/lib/
   latin/phonetics.ts     Respelling, stress, and spelling for an Italian voice

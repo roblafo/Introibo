@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FLASHCARDS } from "@/data/flashcards";
-import { LESSONS } from "@/data/lessons";
+import { LESSONS, UNITS, type Block } from "@/data/lessons";
 import { FORMS, LEMMAS, lookup } from "@/data/lexicon";
 import { MASS_TEXTS } from "@/data/mass";
 import { PRAYERS } from "@/data/prayers";
@@ -41,6 +41,25 @@ it("every dictionary entry is used", () => {
   expect(Object.keys(LEMMAS).filter((l) => !used.has(l as keyof typeof LEMMAS))).toEqual([]);
 });
 
+/** The Latin a lesson block asks the learner to hear or say. */
+function latinIn(block: Block): string[] {
+  switch (block.kind) {
+    case "examples":
+    case "sounds":
+    case "vocab":
+      return block.items.map((i) => i.la);
+    case "dialogue":
+      return block.lines.map((l) => l.la);
+    default:
+      return [];
+  }
+}
+
+it("the course has twelve modules, and every lesson its own address", () => {
+  expect(UNITS.length).toBe(12);
+  expect(new Set(LESSONS.map((l) => l.slug)).size).toBe(LESSONS.length);
+});
+
 describe("lessons", () => {
   it.each(LESSONS.map((l) => [l.slug, l] as const))("%s can be answered", (_slug, lesson) => {
     expect(lesson.exercises.length).toBeGreaterThanOrEqual(5);
@@ -59,10 +78,11 @@ describe("lessons", () => {
       if (block.kind === "table") {
         for (const row of block.rows) expect(row.length, block.caption).toBe(block.columns.length);
       }
-      if (block.kind === "examples") {
-        for (const word of block.items.flatMap((i) => i.la.match(WORD) ?? [])) {
-          expect(stressIsMarked(word), word).toBe(true);
-        }
+      if (block.kind === "words") {
+        expect(texts.map((t) => t.slug), "a text in the reader").toContain(block.slug);
+      }
+      for (const word of latinIn(block).flatMap((la) => la.match(WORD) ?? [])) {
+        expect(stressIsMarked(word), word).toBe(true);
       }
     }
   });

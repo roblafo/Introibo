@@ -96,7 +96,7 @@ export function describeParse(cls: string, parse: string): { grammar: string; jo
         number && NUMBERS[number],
         gender && GENDERS[gender],
       ].filter(Boolean).join(" ");
-      const passive = tense === "perf" && !tags.includes("dep") ? "passive " : "";
+      const passive = (tense === "perf" && !tags.includes("dep")) || tags.includes("pass") ? "passive " : "";
       return { grammar: `Verb, ${TENSES[tense!]} ${passive}participle, ${agreement}`, job: MOODS.ptc[1] };
     }
     if (mood === "gerund") {

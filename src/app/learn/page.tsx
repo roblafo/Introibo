@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ArtBanner } from "@/components/art-banner";
 import { CourseIndex } from "@/components/course-index";
-import { UNITS } from "@/data/lessons";
+import { LESSONS, UNITS } from "@/data/lessons";
 
 export const metadata: Metadata = {
   title: "Lessons",
-  description: "A course in Church Latin in five units, every example taken from the Mass.",
+  description: "A full course in Church Latin: pronunciation, grammar, the Mass, prayers, conversation and reading.",
 };
 
 export default function LearnPage() {
@@ -13,10 +13,10 @@ export default function LearnPage() {
     <div className="mx-auto max-w-6xl px-5 pt-10">
       <div className="grid items-end gap-8 md:grid-cols-[1fr_22rem]">
         <div>
-          <h1>Latin foundations</h1>
+          <h1>The course</h1>
           <p className="mt-4 max-w-[60ch] text-lg">
-            Seventeen lessons that teach the grammar of Church Latin from the words you already hear
-            at Mass. Take them in order. Each one ends with a short practice.
+            {LESSONS.length} lessons in {UNITS.length} modules, from the first vowel to St Augustine unadapted.
+            Take them in order, or go straight to what you need. Each one ends with a short practice.
           </p>
         </div>
         <ArtBanner id="jerome" className="h-52" sizes="22rem" priority />

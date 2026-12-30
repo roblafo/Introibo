@@ -1,13 +1,33 @@
 import type { Lesson, Unit } from "./types";
-import { unit1 } from "./unit1";
-import { unit2 } from "./unit2";
-import { unit3 } from "./unit3";
-import { unit4 } from "./unit4";
-import { unit5 } from "./unit5";
+import { module1 } from "./module01";
+import { module2 } from "./module02";
+import { module3 } from "./module03";
+import { module4 } from "./module04";
+import { module5 } from "./module05";
+import { module6 } from "./module06";
+import { module7 } from "./module07";
+import { module8 } from "./module08";
+import { module9 } from "./module09";
+import { module10 } from "./module10";
+import { module11 } from "./module11";
+import { module12 } from "./module12";
 
 export type { Block, Example, Exercise, Lesson, Unit } from "./types";
 
-export const UNITS: Unit[] = [unit1, unit2, unit3, unit4, unit5];
+export const UNITS: Unit[] = [
+  module1,
+  module2,
+  module3,
+  module4,
+  module5,
+  module6,
+  module7,
+  module8,
+  module9,
+  module10,
+  module11,
+  module12,
+];
 export const LESSONS: Lesson[] = UNITS.flatMap((u) => u.lessons);
 
 export interface LessonPlace {

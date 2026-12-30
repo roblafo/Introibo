@@ -4,6 +4,8 @@ import { Cross } from "./ornament";
 import { PracticeToggle } from "./practice-toggle";
 import { RichText } from "./rich-text";
 import { Pronunciation } from "./word-inspector";
+import { WordByWord } from "./word-by-word";
+import { WritingPractice } from "./writing-practice";
 import { WORD } from "@/lib/latin/phonetics";
 
 const iconButton =
@@ -18,7 +20,10 @@ function Sounds({ la }: { la: string }) {
   ));
 }
 
-export function LessonBlock({ block }: { block: Block }) {
+/** The part of a dictionary entry that is said aloud: "ecclésia, -æ (f.)" is ecclésia. */
+const headword = (entry: string) => entry.replace(/\s*\([^)]*\)/g, "").replace(/,\s*-\S+/g, "");
+
+export function LessonBlock({ block, id }: { block: Block; id: string }) {
   switch (block.kind) {
     case "text":
       return (
@@ -47,8 +52,8 @@ export function LessonBlock({ block }: { block: Block }) {
         <section>
           {block.heading && <h2 className="mb-2 pt-4">{block.heading}</h2>}
           <ul>
-            {block.items.map((ex) => (
-              <li key={ex.la} className="border-b border-hairline py-4">
+            {block.items.map((ex, i) => (
+              <li key={i} className="border-b border-hairline py-4">
                 <div className="flex items-start gap-4">
                   <div className="min-w-0 flex-1">
                     <p lang="la" className="latin text-xl">
@@ -73,7 +78,7 @@ export function LessonBlock({ block }: { block: Block }) {
       return (
         <ul className="grid gap-x-10 sm:grid-cols-2">
           {block.items.map((s) => (
-            <li key={s.letters} className="flex items-center gap-4 border-b border-hairline py-3">
+            <li key={`${s.letters} ${s.la}`} className="flex items-center gap-4 border-b border-hairline py-3">
               <div className="min-w-0 flex-1">
                 <p>
                   <strong className="font-latin text-xl font-bold text-burgundy">{s.letters}</strong>
@@ -92,6 +97,73 @@ export function LessonBlock({ block }: { block: Block }) {
             </li>
           ))}
         </ul>
+      );
+
+    case "vocab":
+      return (
+        <section>
+          {block.heading && <h2 className="mb-2 pt-4">{block.heading}</h2>}
+          <ul className="grid gap-x-10 border-t border-hairline sm:grid-cols-2">
+            {block.items.map((v, i) => (
+              <li key={i} className="flex items-center gap-3 border-b border-hairline py-2">
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-baseline gap-x-3">
+                    <span lang="la" className="latin">
+                      {v.la}
+                    </span>
+                    <span className="text-[0.95rem]">{v.en}</span>
+                  </p>
+                  <p className="text-xs text-faded">
+                    <Sounds la={headword(v.la)} />
+                  </p>
+                </div>
+                <ListenButton la={headword(v.la)} iconOnly className={`${iconButton} border-transparent`} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+
+    case "dialogue":
+      return (
+        <section>
+          {block.heading && <h2 className="mb-2 pt-4">{block.heading}</h2>}
+          <ol className="border-l-2 border-gold pl-5">
+            {block.lines.map((l, i) => (
+              <li key={i} className="py-3">
+                <div className="flex items-start gap-4">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold text-burgundy">{l.who}</p>
+                    <p lang="la" className="latin text-xl">
+                      {l.la}
+                    </p>
+                    <p className="text-sm text-faded">
+                      <Sounds la={l.la} />
+                    </p>
+                    <p className="mt-1">{l.en}</p>
+                  </div>
+                  <ListenButton la={l.la} iconOnly className={iconButton} />
+                </div>
+                <PracticeToggle phrase={l.la} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      );
+
+    case "words":
+      return <WordByWord slug={block.slug} />;
+
+    case "write":
+      return (
+        <section>
+          {block.heading && <h2 className="pt-4">{block.heading}</h2>}
+          <ul className="mt-2 border-t border-hairline">
+            {block.items.map((w, i) => (
+              <WritingPractice key={i} id={`${id}.${i}`} prompt={w.prompt} model={w.model} />
+            ))}
+          </ul>
+        </section>
       );
 
     case "table":
@@ -115,11 +187,11 @@ export function LessonBlock({ block }: { block: Block }) {
                     {row.map((cell, c) =>
                       c === 0 && !cell.includes("*") ? (
                         <th key={c} scope="row">
-                          <RichText endings>{cell}</RichText>
+                          <Cell latin={block.latin && block.columns[0] === "I"}>{cell}</Cell>
                         </th>
                       ) : (
                         <td key={c}>
-                          <Cell latin={block.latin}>{cell}</Cell>
+                          <Cell latin={block.latin && !ENGLISH_COLUMN.test(block.columns[c])}>{cell}</Cell>
                         </td>
                       ),
                     )}
@@ -133,6 +205,9 @@ export function LessonBlock({ block }: { block: Block }) {
       );
   }
 }
+
+/** Columns of an all-Latin table that are in English. */
+const ENGLISH_COLUMN = /^(Meaning|Person)$/;
 
 /** A cell with a marked ending, Dómin[us], is always Latin. */
 function Cell({ latin, children }: { latin?: boolean; children: string }) {

@@ -26,8 +26,8 @@ export default async function LessonPage({ params }: Props) {
     <article className="mx-auto max-w-3xl px-5 pt-8">
       <ArtBanner id={lesson.art} className="h-56 sm:h-72" sizes="(min-width: 48rem) 45rem, 100vw" priority />
       <p className="mt-8 text-sm">
-        <Link href="/learn" className="link">
-          Unit {unitNumber}: {unit.title}
+        <Link href={`/learn#module-${unitNumber}`} className="link">
+          Module {unitNumber}: {unit.title}
         </Link>
       </p>
       <h1 className="mt-2">{lesson.title}</h1>
@@ -38,7 +38,7 @@ export default async function LessonPage({ params }: Props) {
 
       <div className="mt-8 space-y-8">
         {lesson.blocks.map((block, i) => (
-          <LessonBlock key={i} block={block} />
+          <LessonBlock key={i} block={block} id={`${lesson.slug}.${i}`} />
         ))}
       </div>
 

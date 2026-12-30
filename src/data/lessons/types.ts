@@ -1,8 +1,8 @@
 import type { ArtId } from "../artwork";
 
 /**
- * Prose may use two marks: *Latin* sets words in the Latin face, and **bold**
- * marks a key term. In table cells, square brackets pick out an ending: Dómin[us].
+ * Prose may use three marks: *Latin* sets words in the Latin face, **bold** marks
+ * a key term, and _English_ marks a word quoted as such. In table cells, square brackets pick out an ending: Dómin[us].
  */
 export interface Example {
   la: string;
@@ -16,7 +16,13 @@ export type Block =
   | { kind: "examples"; heading?: string; items: Example[] }
   /** `latin` sets every cell after the first column in the Latin face. */
   | { kind: "table"; caption: string; columns: string[]; rows: string[][]; note?: string; latin?: true }
-  | { kind: "sounds"; items: { letters: string; say: string; la: string; en: string }[] };
+  | { kind: "sounds"; items: { letters: string; say: string; la: string; en: string }[] }
+  | { kind: "vocab"; heading?: string; items: { la: string; en: string }[] }
+  | { kind: "dialogue"; heading?: string; lines: { who: string; la: string; en: string }[] }
+  /** Every word of a text from the reader, parsed and glossed. */
+  | { kind: "words"; slug: string }
+  /** Write an answer in Latin, then compare it with a model. */
+  | { kind: "write"; heading?: string; items: { prompt: string; model: string }[] };
 
 export type Exercise =
   | { kind: "choice"; q: string; la?: string; options: string[]; answer: number; why: string }
